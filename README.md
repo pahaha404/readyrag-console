@@ -100,6 +100,10 @@ http://localhost:5173
 
 또는 `index.html`을 직접 열어도 동작합니다.
 
+## Codex Cloud 작업 메모
+
+이 저장소는 외부 패키지 설치 없이 동작하는 정적 웹앱입니다. Codex Cloud에서 작업할 때는 `pahaha404/readyrag-console` 저장소와 `main` 브랜치를 선택하면 됩니다.
+
 ## 추천 시연 순서
 
 1. `Dashboard`에서 문제 정의와 운영 지표를 보여줍니다.
