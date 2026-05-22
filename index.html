@@ -1,0 +1,332 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ReadyRAG Console</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <div class="brand-block">
+          <div class="brand-mark">R</div>
+          <div>
+            <p class="eyebrow">RAG Portfolio</p>
+            <h1>ReadyRAG Console</h1>
+          </div>
+        </div>
+
+        <nav class="nav-list" aria-label="주요 화면">
+          <button class="nav-button active" data-view="dashboard">Dashboard</button>
+          <button class="nav-button" data-view="knowledge">Knowledge Base</button>
+          <button class="nav-button" data-view="chat">RAG Chat Test</button>
+          <button class="nav-button" data-view="qa">QA Review</button>
+          <button class="nav-button" data-view="architecture">Architecture</button>
+        </nav>
+
+        <div class="sidebar-panel">
+          <p class="panel-label">Active Tenant</p>
+          <strong id="active-tenant-name">레디헤어 성수점</strong>
+          <span id="active-tenant-desc">상담 · 예약 · 운영정책</span>
+        </div>
+
+        <div class="tenant-switcher" aria-label="테넌트 전환">
+          <p class="panel-label">Tenant Workspace</p>
+          <div id="tenant-list" class="tenant-list"></div>
+        </div>
+      </aside>
+
+      <main class="main-content">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow">TechReady-aligned concept</p>
+            <h2 id="view-title">Dashboard</h2>
+          </div>
+          <div class="status-cluster" aria-label="시스템 상태">
+            <span class="status-pill">Local RAG Engine</span>
+            <span class="status-pill green">Grounded Answers</span>
+          </div>
+        </header>
+
+        <section class="view active" id="dashboard">
+          <div class="hero-band">
+            <div>
+              <p class="eyebrow">Problem Framing</p>
+              <h3>매장별 지식에 근거한 AI 상담 운영 콘솔</h3>
+              <p>
+                고객 문의 자동화에서 중요한 것은 답변 생성보다 답변의 근거, 운영자의 검수,
+                실패 케이스의 누적입니다.
+              </p>
+            </div>
+            <div class="pipeline-strip" aria-label="RAG 처리 단계">
+              <span>Documents</span>
+              <span>Chunking</span>
+              <span>Embedding</span>
+              <span>Retrieval</span>
+              <span>Answer</span>
+              <span>QA</span>
+            </div>
+          </div>
+
+          <div class="metric-grid">
+            <article class="metric-card">
+              <span>Knowledge Chunks</span>
+              <strong id="metric-chunks">0</strong>
+              <small>검색 가능한 문서 조각</small>
+            </article>
+            <article class="metric-card">
+              <span>Test Questions</span>
+              <strong id="metric-tests">0</strong>
+              <small>샘플 상담 시나리오</small>
+            </article>
+            <article class="metric-card">
+              <span>Auto Answer Rate</span>
+              <strong id="metric-answer-rate">0%</strong>
+              <small>근거 확보 기준</small>
+            </article>
+            <article class="metric-card">
+              <span>Needs Review</span>
+              <strong id="metric-review">0</strong>
+              <small>상담원 확인 권장</small>
+            </article>
+          </div>
+
+          <section class="panel">
+            <div class="panel-header">
+              <div>
+                <p class="eyebrow">Tenant Operations</p>
+                <h3>고객사별 운영 현황</h3>
+              </div>
+            </div>
+            <div class="tenant-overview-grid" id="tenant-overview"></div>
+          </section>
+
+          <div class="content-grid two">
+            <section class="panel">
+              <div class="panel-header">
+                <div>
+                  <p class="eyebrow">Question Patterns</p>
+                  <h3>자주 묻는 질문</h3>
+                </div>
+              </div>
+              <div class="rank-list" id="top-questions"></div>
+            </section>
+
+            <section class="panel">
+              <div class="panel-header">
+                <div>
+                  <p class="eyebrow">Operations</p>
+                  <h3>RAG 운영 관점</h3>
+                </div>
+              </div>
+              <div class="ops-list">
+                <div>
+                  <strong>근거 추적</strong>
+                  <span>답변마다 참조 chunk와 유사도 점수를 노출</span>
+                </div>
+                <div>
+                  <strong>실패 수집</strong>
+                  <span>근거 부족 질문을 FAQ 개선 후보로 전환</span>
+                </div>
+                <div>
+                  <strong>품질 검수</strong>
+                  <span>정확, 부정확, 상담원 연결 필요 상태 관리</span>
+                </div>
+              </div>
+            </section>
+          </div>
+        </section>
+
+        <section class="view" id="knowledge">
+          <div class="content-grid two">
+            <section class="panel">
+              <div class="panel-header">
+                <div>
+                  <p class="eyebrow">Source Documents</p>
+                  <h3>문서 등록</h3>
+                </div>
+                <button class="secondary-button" id="reset-docs">샘플 복원</button>
+              </div>
+
+              <label class="field-label" for="doc-title">문서명</label>
+              <input id="doc-title" class="text-input" value="custom_policy.md" />
+
+              <label class="field-label" for="doc-body">문서 내용</label>
+              <textarea id="doc-body" class="large-textarea" spellcheck="false"></textarea>
+
+              <div class="button-row">
+                <button class="primary-button" id="add-doc">문서 추가</button>
+                <label class="file-button">
+                  파일 불러오기
+                  <input id="file-input" type="file" accept=".txt,.md,.csv" />
+                </label>
+              </div>
+            </section>
+
+            <section class="panel">
+              <div class="panel-header">
+                <div>
+                  <p class="eyebrow">Indexed Corpus</p>
+                  <h3>등록 문서</h3>
+                </div>
+              </div>
+              <div class="document-list" id="document-list"></div>
+            </section>
+          </div>
+
+          <section class="panel">
+            <div class="panel-header">
+              <div>
+                <p class="eyebrow">Chunk Preview</p>
+                <h3>검색 단위 미리보기</h3>
+              </div>
+              <span class="muted-text" id="chunk-count-label"></span>
+            </div>
+            <div class="doc-health-grid" id="doc-health-grid"></div>
+            <div class="chunk-grid" id="chunk-grid"></div>
+          </section>
+        </section>
+
+        <section class="view" id="chat">
+          <div class="chat-layout">
+            <section class="panel chat-panel">
+              <div class="panel-header">
+                <div>
+                  <p class="eyebrow">Retrieval Augmented Generation</p>
+                  <h3>관리자 테스트 채팅</h3>
+                </div>
+                <select id="sample-question" class="select-input" aria-label="샘플 질문 선택">
+                  <option value="">샘플 질문</option>
+                </select>
+              </div>
+
+              <div class="chat-window" id="chat-window"></div>
+
+              <div class="chat-input-row">
+                <input
+                  id="question-input"
+                  class="text-input"
+                  placeholder="예: 토요일 오후에 염색 예약 가능해요?"
+                />
+                <button class="primary-button" id="ask-button">질문</button>
+              </div>
+            </section>
+
+            <aside class="panel evidence-panel">
+              <div class="panel-header">
+                <div>
+                  <p class="eyebrow">Retrieved Context</p>
+                  <h3>검색 근거</h3>
+                </div>
+              </div>
+              <div id="retrieval-debug" class="retrieval-debug"></div>
+              <div id="evidence-list" class="evidence-list"></div>
+            </aside>
+          </div>
+        </section>
+
+        <section class="view" id="qa">
+          <div class="panel">
+            <div class="panel-header">
+              <div>
+                <p class="eyebrow">Human-in-the-loop</p>
+                <h3>답변 품질 검수</h3>
+              </div>
+              <button class="secondary-button" id="run-regression">회귀 테스트 실행</button>
+            </div>
+            <div class="qa-table" id="qa-table"></div>
+          </div>
+
+          <section class="panel">
+            <div class="panel-header">
+              <div>
+                <p class="eyebrow">Improvement Loop</p>
+                <h3>FAQ 개선 후보</h3>
+              </div>
+            </div>
+            <div class="improvement-list" id="improvement-list"></div>
+          </section>
+        </section>
+
+        <section class="view" id="architecture">
+          <div class="architecture-layout">
+            <section class="panel">
+              <div class="panel-header">
+                <div>
+                  <p class="eyebrow">System Design</p>
+                  <h3>기술 구조</h3>
+                </div>
+              </div>
+              <div class="diagram">
+                <div class="diagram-node">Admin Upload</div>
+                <div class="diagram-arrow">→</div>
+                <div class="diagram-node">Chunking</div>
+                <div class="diagram-arrow">→</div>
+                <div class="diagram-node">Embedding</div>
+                <div class="diagram-arrow">→</div>
+                <div class="diagram-node">Vector Index</div>
+                <div class="diagram-break"></div>
+                <div class="diagram-node accent">Customer Query</div>
+                <div class="diagram-arrow">→</div>
+                <div class="diagram-node accent">Retrieve Top-K</div>
+                <div class="diagram-arrow">→</div>
+                <div class="diagram-node accent">Grounded Answer</div>
+                <div class="diagram-arrow">→</div>
+                <div class="diagram-node accent">QA Review</div>
+              </div>
+            </section>
+
+            <section class="panel">
+              <div class="panel-header">
+                <div>
+                  <p class="eyebrow">Implementation</p>
+                  <h3>현재 데모와 실서비스 확장</h3>
+                </div>
+              </div>
+              <div class="compare-grid">
+                <div>
+                  <strong>Portfolio MVP</strong>
+                  <span>브라우저 내 TF-IDF vectorizer, cosine retrieval, 규칙 기반 grounded answer</span>
+                </div>
+                <div>
+                  <strong>Production Path</strong>
+                  <span>OpenAI embeddings, pgvector, server-side prompt orchestration, feedback dataset</span>
+                </div>
+                <div>
+                  <strong>Quality Loop</strong>
+                  <span>출처 표시, 낮은 confidence 감지, 회귀 테스트, 운영자 라벨링</span>
+                </div>
+              </div>
+            </section>
+
+            <section class="panel">
+              <div class="panel-header">
+                <div>
+                  <p class="eyebrow">Portfolio Narrative</p>
+                  <h3>면접에서 설명할 핵심</h3>
+                </div>
+              </div>
+              <div class="compare-grid">
+                <div>
+                  <strong>문제 정의</strong>
+                  <span>고객사별 정책과 FAQ가 계속 바뀌기 때문에 일반 LLM만으로는 안정적인 상담 자동화가 어렵습니다.</span>
+                </div>
+                <div>
+                  <strong>RAG 적용 이유</strong>
+                  <span>답변 생성 전에 관련 문서 조각을 검색해 LLM이 그 근거 안에서만 답하도록 설계했습니다.</span>
+                </div>
+                <div>
+                  <strong>운영 품질</strong>
+                  <span>유사도, 참조 문서, QA 라벨을 남겨 운영자가 실패 케이스를 개선 데이터로 사용할 수 있게 했습니다.</span>
+                </div>
+              </div>
+            </section>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script src="./app.js"></script>
+  </body>
+</html>
